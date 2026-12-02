@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore budget-constrained SOC alert triage with synthetic examples computed offline by the original deterministic fallback.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>SOC Alert Triage | Analyst demo</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./app.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#console">Skip to the workbench</a>
+  <header class="masthead">
+    <div>
+      <p class="kicker">Abdalhamid Albeik · Research prototype</p>
+      <h1>SOC Alert Triage</h1>
+      <p class="lede">Choose a review budget and see which alerts reach the analyst.</p>
+    </div>
+    <a class="project-link" href="https://github.com/abdalhamedalbek/ai-assisted-soc-alert-triage">Project on GitHub</a>
+  </header>
+  <main id="console">
+    <section class="controls" aria-label="Demo controls">
+      <label for="scenario">Alert scenario
+        <select id="scenario">
+          <option value="mixed">Mixed SOC queue</option>
+          <option value="network">Network watch</option>
+        </select>
+      </label>
+      <label for="budget">Review slots per hour
+        <select id="budget">
+          <option value="1">1 alert</option><option value="2">2 alerts</option><option value="3" selected>3 alerts</option>
+          <option value="4">4 alerts</option><option value="5">5 alerts</option><option value="6">6 alerts</option>
+        </select>
+      </label>
+      <div class="mode"><strong>Deterministic fallback</strong><span>Synthetic alerts · results precomputed with the original engine</span></div>
+      <div class="counts" aria-label="Queue summary">
+        <div><strong id="candidates">—</strong><span>Candidates</span></div>
+        <div><strong id="selected">—</strong><span>Queued</span></div>
+        <div><strong id="outside">—</strong><span>Outside budget</span></div>
+      </div>
+    </section>
+    <p id="status" class="sr-only" role="status"></p>
+    <div id="error" class="error" hidden><p id="error-text" role="alert"></p><button type="button" id="retry">Retry</button></div>
+    <div class="workspace" id="results" aria-busy="true">
+      <section class="panel queue" aria-labelledby="queue-heading">
+        <div class="panel-header"><h2 id="queue-heading">Alert queue</h2><p>Click an alert to inspect its score and review status.</p></div>
+        <div class="column-titles" aria-hidden="true"><span>Rank</span><span>Alert / source</span><span>Priority</span><span>Review</span></div>
+        <ul id="queue-list" aria-label="Ranked alerts"></ul>
+      </section>
+      <section class="panel detail" aria-labelledby="detail-heading">
+        <div class="panel-header"><h2 id="detail-heading">Alert details</h2><p id="alert-meta">Select an alert to inspect its priority.</p></div>
+        <div id="detail-body" hidden>
+          <h3 id="alert-title"></h3>
+          <p id="alert-status" class="decision"></p>
+          <div class="metrics">
+            <div><span>Priority score</span><strong id="alert-priority"></strong></div>
+            <div><span>Heuristic uncertainty</span><strong id="alert-uncertainty"></strong></div>
+          </div>
+          <h3 class="factor-heading">Score breakdown</h3>
+          <dl id="factors"></dl>
+          <p class="uncertainty-note">The uncertainty indicator is derived from source severity. It is not a calibrated model probability.</p>
+        </div>
+      </section>
+    </div>
+    <footer>This interactive replay shows precomputed results for synthetic alerts. GitHub Pages serves the examples as static files. No model, live feed, or Python backend runs here.</footer>
+    <noscript>Enable JavaScript to use the interactive queue.</noscript>
+  </main>
+</body>
+</html>
