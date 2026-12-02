@@ -1,6 +1,12 @@
 # AI-Assisted SOC Alert Triage
 
-A research prototype by **Abdalhamid Albeik** for prioritizing security alerts under a fixed analyst review budget. The prototype combines calibrated risk estimates, uncertainty-aware ranking, and an analyst workbench that explains why alerts were selected for review.
+This showcase documents **Abdalhamid Albeik’s software and evaluation contributions** to a collaborative research prototype for prioritizing security alerts under a fixed analyst review budget. The prototype combines calibrated risk estimates, uncertainty-aware ranking, and an analyst workbench that explains why alerts were selected for review.
+
+## Interactive demo
+
+[Open the interactive SOC alert triage demo](https://abdalhamedalbek.github.io/ai-assisted-soc-alert-triage/)
+
+The GitHub Pages demo lets you switch between two synthetic queues, set a budget from one to six alerts, and inspect a ranked alert, its score breakdown, and its review status. All 12 scenario-budget combinations were computed offline with the original deterministic fallback. The browser selects those saved results as you interact with the demo. The displayed uncertainty indicator is a severity-derived heuristic. No model or Python backend runs on GitHub Pages, and these examples do not measure operational performance.
 
 ## Problem
 
@@ -56,7 +62,7 @@ Results are summarized from the project's local frozen reports, `guide-confirmat
 - [`review_budget.py`](code-excerpts/review_budget.py) shows how review capacity and non-overlapping UTC windows are represented.
 - [`selective_policy.py`](code-excerpts/selective_policy.py) shows how the offline policy routes uncertain and out-of-distribution alerts before budget allocation.
 
-This repository is a portfolio showcase. It contains two source excerpts and a static demo. The package, runtime, training pipeline, models, and datasets are private, so the end-to-end prototype cannot be installed or run from this checkout.
+This repository includes documentation, two source excerpts, screenshots, and the static demo under `docs/`. The demo’s browser files and synthetic output examples can be inspected and downloaded. The complete fallback implementation, research pipeline, operational backend, model artifacts, and original datasets remain private. This checkout cannot run the end-to-end research prototype.
 
 ## Data and attribution
 
