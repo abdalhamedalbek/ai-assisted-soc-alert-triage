@@ -1,5 +1,9 @@
 # AI-Assisted SOC Alert Triage
 
+[Try the demo](https://abdalhamedalbek.github.io/ai-assisted-soc-alert-triage/) · [My GitHub profile](https://github.com/abdalhamedalbek/abdalhamedalbek) · [LinkedIn](https://www.linkedin.com/in/abdalhamed-albek/)
+
+![Project workflow overview](assets/project-overview.svg)
+
 This showcase documents **Abdalhamid Albeik’s software and evaluation contributions** to a collaborative research prototype for prioritizing security alerts under a fixed analyst review budget. The prototype combines calibrated risk estimates, uncertainty-aware ranking, and an analyst workbench that explains why alerts were selected for review.
 
 ## Interactive demo
